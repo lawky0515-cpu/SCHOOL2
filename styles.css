@@ -165,17 +165,20 @@ main {
 
 .grade-filter {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 12px;
+  gap: clamp(2px, 1vw, 12px);
   margin: 0 0 28px;
+  width: 100%;
 }
 
 .grade-button {
   position: relative;
+  flex: 0 1 calc((100% - 72px) / 7);
   display: inline-grid;
   place-items: center;
-  width: clamp(124px, 15vw, 178px);
+  width: clamp(42px, 13vw, 178px);
+  max-width: 178px;
   aspect-ratio: 1.56;
   border: 0;
   background: transparent;
@@ -209,6 +212,41 @@ main {
 .grade-button.active {
   color: #0f3f8f;
   filter: drop-shadow(0 8px 14px rgba(235, 181, 52, 0.35)) brightness(1.08);
+}
+
+.level-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: -10px 0 28px;
+}
+
+.level-button {
+  border: 1px solid rgba(255, 210, 92, 0.5);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #f6e7b0;
+  padding: 9px 15px;
+  font: inherit;
+  font-size: clamp(12px, 1.3vw, 15px);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.level-button:hover,
+.level-button:focus-visible {
+  transform: translateY(-1px);
+  border-color: #f3b51b;
+  outline: none;
+}
+
+.level-button.active {
+  border-color: #f3b51b;
+  background: linear-gradient(135deg, #f3b51b, #fff0a8, #c78a16);
+  color: #071327;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
 }
 
 .summary {
@@ -369,6 +407,12 @@ main {
   padding: 18px;
   color: var(--muted);
   font-weight: 700;
+}
+
+.student-grid > .empty-state {
+  grid-column: 1 / -1;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
 }
 
 .modal-backdrop {
